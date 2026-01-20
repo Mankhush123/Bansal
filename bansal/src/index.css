@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Forest Green Theme */
+    --background: 0 0% 100%;
+    --foreground: 160 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 10% 15%;
+
+    /* Primary - Forest Green from logo */
+    --primary: 142 71% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 142 71% 55%;
+
+    /* Secondary - Warm Earth/Wood */
+    --secondary: 30 30% 96%;
+    --secondary-foreground: 30 25% 25%;
+
+    /* Muted - Soft Gray-Green */
+    --muted: 140 10% 96%;
+    --muted-foreground: 160 5% 45%;
+
+    /* Accent - Light Green */
+    --accent: 142 50% 95%;
+    --accent-foreground: 142 71% 35%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 20% 90%;
+    --input: 140 20% 90%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom Colors */
+    --forest: 142 71% 45%;
+    --forest-dark: 142 71% 30%;
+    --forest-light: 142 50% 90%;
+    --wood: 30 35% 45%;
+    --wood-light: 30 30% 92%;
+    --earth: 25 25% 30%;
+    --cream: 40 30% 97%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(142 71% 45% / 0.9), hsl(142 71% 30% / 0.95));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(140 20% 98%));
+    --gradient-subtle: linear-gradient(180deg, hsl(140 10% 98%), hsl(0 0% 100%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(142 71% 45% / 0.08);
+    --shadow-md: 0 4px 20px hsl(142 71% 45% / 0.12);
+    --shadow-lg: 0 10px 40px hsl(142 71% 45% / 0.15);
+    --shadow-glow: 0 0 30px hsl(142 71% 45% / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 140 10% 95%;
+
+    --card: 160 15% 12%;
+    --card-foreground: 140 10% 95%;
+
+    --popover: 160 15% 12%;
+    --popover-foreground: 140 10% 95%;
+
+    --primary: 142 71% 50%;
+    --primary-foreground: 160 20% 8%;
+
+    --secondary: 160 15% 18%;
+    --secondary-foreground: 140 10% 90%;
+
+    --muted: 160 15% 18%;
+    --muted-foreground: 140 10% 60%;
+
+    --accent: 142 40% 20%;
+    --accent-foreground: 142 71% 60%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 142 71% 50%;
+
+    --forest: 142 71% 50%;
+    --forest-dark: 142 71% 40%;
+    --forest-light: 142 40% 20%;
+    --wood: 30 25% 50%;
+    --wood-light: 30 20% 20%;
+    --earth: 25 20% 70%;
+    --cream: 40 10% 15%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-forest to-forest-dark;
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
